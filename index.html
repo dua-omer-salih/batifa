@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سەکۆیا باتیفا</title>
+    <style>
+        body { font-family: Tahoma, Arial; background-color: #eef2f5; margin: 0; padding: 20px; text-align: right; }
+        .container { max-width: 650px; margin: 0 auto; }
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        h1, h2 { color: #1a5276; margin-top: 0; }
+        p { color: #2c3e50; line-height: 1.6; }
+        .section-title { border-bottom: 2px solid #1a5276; padding-bottom: 5px; margin-bottom: 15px; }
+        .form-group { text-align: right; margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #34495e; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; font-family: Tahoma; }
+        button { background: #1a5276; color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-size: 16px; width: 100%; font-weight: bold; margin-top: 5px; }
+        button:hover { background: #2980b9; }
+        .poll-btn { background: #27ae60; margin-bottom: 8px; }
+        .poll-btn-no { background: #c0392b; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card" style="text-align: center;">
+        <h1>سەکۆیا باتیفا</h1>
+        <p>پلاتفۆرما دیجیتاڵی یا پشتەڤانییا ئاڤاکرنا زانکۆیێ د دەڤەرێ دا</p>
+    </div>
+
+    <div class="card" style="background: #eaf2f8; border: 2px solid #3498db;">
+        <h2 class="section-title" style="color: #2980b9;">📊 ڕاپرسییا سەرەکی (Poll)</h2>
+        <p><strong>پرسیار: ئایا تو دگەل ئاڤاکرنا بنگەهەکێ زانکۆیێ یی ل قەزا باتێفا؟</strong></p>
+        <button class="poll-btn" onclick="submitPoll('بەڵێ')">👍 بەڵێ (پشتەڤانم)</button>
+        <button class="poll-btn poll-btn-no" onclick="submitPoll('نەخێر')">👎 نەخێر (پشتەڤان نینم)</button>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title">سندوقا گازندە و ئاریشەیێن زانکۆیێ</h2>
+        <div class="form-group"><label>ناڤێ سیانی:</label><input type="text" id="stuName" placeholder="ناڤێ خۆ بنڤێسە..."></div>
+        <div class="form-group"><label>ڕەگەز:</label><select id="stuGender"><option value="نێر">نێر</option><option value="مێ">مێ</option></select></div>
+        <div class="form-group"><label>پشک / بەشێ خواندنێ:</label><input type="text" id="stuDept" placeholder="بۆ نموونە: IT ..."></div>
+        <div class="form-group"><label>جهێ مایێن / بەشێ ناوخۆیی:</label><input type="text" id="stuHousing" placeholder="جهێ مایێن..."></div>
+        <div class="form-group">
+            <label>بارودۆخێ نەقلبوونێ:</label>
+            <select id="stuTransferStatus">
+                <option value="ل زانکۆیا خۆ یا سەرەکی دەوام دکەم">ل زانکۆیا خۆ یا سەرەکی دەوام دکەم</option>
+                <option value="ژبەر دویریا ڕێیێ مەجبور بووم نەقل ببیەمە زاخۆ">ژبەر دویریا ڕێیێ مەجبور بووم نەقل ببیەمە زاخۆ</option>
+                <option value="ئاریشەیا کرێیا کوستەری و مەصارفی یێن زێدە">ئاریشەیا کرێیا کوستەری و مەصارفی یێن زێدە</option>
+                <option value="ئاریشەیەکا دی">ئاریشەیەکا دی</option>
+            </select>
+        </div>
+        <div class="form-group"><label>گازندا خۆ بنڤێسە:</label><textarea id="stuMessage" rows="3" placeholder="هۆکار یان گازندا خۆ لێرە بنڤێسە..."></textarea></div>
+        <button onclick="saveVote()">پشتەڤانی و گازندا خۆ تۆمار بکە</button>
+    </div>
+</div>
+
+<script>
+function submitPoll(option) {
+    if (localStorage.getItem('hasVotedPoll')) {
+        alert("تە پێشتر دەنگێ خۆ داینە!");
+        return;
+    }
+    let yes = parseInt(localStorage.getItem('pollYes') || "0");
+    let no = parseInt(localStorage.getItem('pollNo') || "0");
+    if(option === 'بەڵێ') yes++; else no++;
+    localStorage.setItem('pollYes', yes);
+    localStorage.setItem('pollNo', no);
+    localStorage.setItem('hasVotedPoll', 'true');
+    alert("سوپاس! دەنگێ تە هاتە تۆمارکرن.");
+}
+
+function saveVote() {
+    let name = document.getElementById('stuName').value;
+    if(!name.trim()) { alert("تکایە ناڤێ خۆ بنڤێسە!"); return; }
+    
+    let voteData = {
+        name: name,
+        gender: document.getElementById('stuGender').value,
+        dept: document.getElementById('stuDept').value,
+        housing: document.getElementById('stuHousing').value,
+        status: document.getElementById('stuTransferStatus').value,
+        msg: document.getElementById('stuMessage').value,
+        time: new Date().toLocaleString('ku-IQ')
+    };
+
+    let allVotes = JSON.parse(localStorage.getItem('allVotesList') || "[]");
+    allVotes.push(voteData);
+    localStorage.setItem('allVotesList', JSON.stringify(allVotes));
+
+    alert("سوپاس " + name + "! گازندا تە ب سەرکەفتنی هاتە تۆمارکرن.");
+    document.getElementById('stuName').value = "";
+    document.getElementById('stuDept').value = "";
+    document.getElementById('stuHousing').value = "";
+    document.getElementById('stuMessage').value = "";
+}
+</script>
+</body>
+</html>
